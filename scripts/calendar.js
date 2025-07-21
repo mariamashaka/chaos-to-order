@@ -112,8 +112,28 @@ function setupCalendarEvents() {
 }
 
 function openEventModal(date) {
-    console.log('Открытие модального окна для даты:', date);
-    // Пока просто лог, модальное окно добавим в следующем шаге
+    const modal = document.getElementById('event-modal');
+    if (!modal) {
+        console.log('Модальное окно не найдено!');
+        return;
+    }
+    
+    console.log('Открываем модальное окно для даты:', date);
+    
+    // Заполняем форму
+    const dateStr = formatDate(date);
+    document.getElementById('event-title').value = '';
+    document.getElementById('event-description').value = '';
+    document.getElementById('event-time').value = '';
+    
+    // Заполняем категории из настроек
+    loadCategoriesToEventForm();
+    
+    // Сохраняем выбранную дату
+    modal.dataset.selectedDate = dateStr;
+    
+    // Показываем модальное окно
+    modal.classList.remove('hidden');
 }
 
 // Инициализация при загрузке
