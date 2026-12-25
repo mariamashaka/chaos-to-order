@@ -11,6 +11,6 @@ const payCard=p=>`<div class="card">${card(line(by('cats',p.cat).icon,p.name,'д
 
 
 const PAGES=[['home','Главная','house',''],['records','Записи','basket','records/'],['plan','План','doc','plan/'],['projects','Проекты','star','projects/'],['settings','Настройки','tech','settings/']];
-function draw(){acts=[];document.getElementById('app').innerHTML=view();
-document.getElementById('nav').innerHTML=PAGES.map(([k,t,i,dir])=>`<a class="${PAGE===k?'on':''}" href="${ROOT}${dir}index.html">${icon(i,28)}${t}</a>`).join('')}
+function draw(){acts=[];document.getElementById('app').innerHTML='<button id="status" class="card tap lg" hidden></button>'+view();
+document.getElementById('nav').innerHTML=PAGES.map(([k,t,i,dir])=>`<a class="${PAGE===k?'on':''}" href="${ROOT}${dir}index.html">${icon(i,28)}${t}</a>`).join('');status()}
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)acts[b.dataset.a]()});
